@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧠 Meme Test 2026 - Интерактивный тест</title>
+    <style>
+        /* ============================================
+           ОСНОВНЫЕ СТИЛИ И ПЕРЕМЕННЫЕ
+           Настраиваем цветовую схему и шрифты
+           ============================================ */
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --success-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --warning-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            
+            --bg-primary: #f0f4ff;
+            --bg-secondary: #e8eeff;
+            --text-primary: #2d3748;
+            --text-secondary: #718096;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --shadow: 0 20px 60px rgba(102, 126, 234, 0.15);
+            --radius: 24px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ============================================
+           ФОНОВАЯ АНИМАЦИЯ
+           Создаём плавающие градиентные фигуры
+           ============================================ */
+        .bg-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.15;
+            animation: floatShape 20s ease-in-out infinite;
+        }
+
+        .shape:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            background: var(--primary-gradient);
+            top: -50px;
+            left: -50px;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            background: var(--secondary-gradient);
+            top: 20%;
+            right: -30px;
+            animation-delay: -5s;
+        }
+
+        .shape:nth-child(3) {
+            width: 250px;
+            height: 250px;
+            background: var(--accent-gradient);
+            bottom: 10%;
+            left: 10%;
+            animation-delay: -10s;
+        }
+
+        .shape:nth-child(4) {
+            width: 180px;
+            height: 180px;
+            background: var(--success-gradient);
+            bottom: -40px;
+            right: 20%;
+            animation-delay: -15s;
+        }
+
+        /* Анимация плавания фигур */
+        @keyframes floatShape {
+            0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            33% { transform: translate(50px, -80px) scale(1.1) rotate(120deg); }
+            66% { transform: translate(-30px, 60px) scale(0.9) rotate(240deg); }
+        }
+
+        /* ============================================
+           ОСНОВНОЙ КОНТЕЙНЕР
+           ============================================ */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ============================================
+           ЗАГОЛОВОК
+           ============================================ */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            font-weight: 900;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            letter-spacing: -2px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(102, 126, 234, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(102, 126, 234, 0.6); }
+        }
+
+        /* ============================================
+           КАРТОЧКА ТЕСТА
+           Glassmorphism эффект
+           ============================================ */
+        .quiz-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 40px;
+            width: 100%;
+            animation: fadeInScale 0.6s ease-out;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .quiz-card:hover {
+            box-shadow: 0 30px 80px rgba(102, 126, 234, 0.25);
+        }
+
+        /* ============================================
+           ПРОГРЕСС-БАР
+           ============================================ */
+        .progress-container {
+            margin-bottom: 30px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress-text {
+            font-size: 0.9em;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-gradient);
+            border-radius: 10px;
+            transition: width 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s linear infinite;
+        }
+
+        /* ============================================
+           ИЗОБРАЖЕНИЕ МЕМА
+           ============================================ */
+        .meme-image-container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 30px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            animation: fadeInUp 0.6s ease-out;
+            position: relative;
+        }
+
+        .meme-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .meme-image-container:hover .meme-image {
+            transform: scale(1.02);
+        }
+
+        .meme-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            color: white;
+            padding: 20px;
+            font-size: 0.9em;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .meme-image-container:hover .meme-label {
+            opacity: 1;
+        }
+
+        /* ============================================
+           ВОПРОС
+           ============================================ */
+        .question-text {
+            font-size: 1.4em;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 30px;
+            line-height: 1.4;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ============================================
+           ВАРИАНТЫ ОТВЕТОВ
+           ============================================ */
+        .options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .option-btn {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px 24px;
+            background: var(--bg-primary);
+            border: 2px solid transparent;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 1.05em;
+            font-weight: 600;
+            color: var(--text-primary);
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-number {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9em;
+            font-weight: 800;
+            transition: all 0.3s ease;
+        }
+
+        .option-btn:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.08);
+            transform: translateX(8px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
+        }
+
+        .option-btn:hover .option-number {
+            background: var(--secondary-gradient);
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .option-btn.correct {
+            border-color: #38f9d7;
+            background: rgba(56, 249, 215, 0.12);
+            animation: pulse 0.5s ease;
+        }
+
+        .option-btn.correct .option-number {
+            background: var(--success-gradient);
+        }
+
+        .option-btn.wrong {
+            border-color: #f5576c;
+            background: rgba(245, 87, 108, 0.1);
+            animation: shake 0.5s ease;
+        }
+
+        .option-btn.wrong .option-number {
+            background: var(--secondary-gradient);
+        }
+
+        .option-btn.disabled {
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        .option-btn.disabled.correct {
+            opacity: 1;
+        }
+
+        /* ============================================
+           ОБЪЯСНЕНИЕ
+           ============================================ */
+        .explanation {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(102, 126, 234, 0.06);
+            border-left: 4px solid #667eea;
+            border-radius: 0 12px 12px 0;
+            font-size: 1em;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            animation: fadeInUp 0.4s ease-out;
+        }
+
+        .explanation strong {
+            color: var(--text-primary);
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        /* ============================================
+           КНОПКА ДАЛЕЕ
+           ============================================ */
+        .next-btn {
+            display: none;
+            margin-top: 30px;
+            padding: 18px 50px;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 1.2em;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.4s ease-out;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .next-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+
+        /* ============================================
+           СТАРТОВЫЙ ЭКРАН
+           ============================================ */
+        .start-screen {
+            text-align: center;
+        }
+
+        .start-screen h2 {
+            font-size: 2em;
+            margin-bottom: 15px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin: 30px 0;
+        }
+
+        .feature-item {
+            padding: 20px;
+            background: var(--bg-primary);
+            border-radius: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 10px;
+            background: var(--primary-gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+        }
+
+        .feature-label {
+            font-size: 0.9em;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .start-btn {
+            padding: 20px 60px;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.3em;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: glow 2s ease-in-out infinite;
+            margin-top: 20px;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.5);
+        }
+
+        /* ============================================
+           ЭКРАН РЕЗУЛЬТАТОВ
+           ============================================ */
+        .result-screen {
+            display: none;
+            text-align: center;
+        }
+
+        .result-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .result-title {
+            font-size: 2.2em;
+            font-weight: 900;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .result-subtitle {
+            font-size: 1.1em;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+
+        .score-circle svg {
+            transform: rotate(-90deg);
+            width: 200px;
+            height: 200px;
+        }
+
+        .score-circle-bg {
+            fill: none;
+            stroke: var(--bg-secondary);
+            stroke-width: 12;
+        }
+
+        .score-circle-fill {
+            fill: none;
+            stroke: url(#scoreGradient);
+            stroke-width: 12;
+            stroke-linecap: round;
+            stroke-dasharray: 565;
+            stroke-dashoffset: 565;
+            transition: stroke-dashoffset 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .score-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3em;
+            font-weight: 900;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .score-label {
+            position: absolute;
+            top: 65%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.9em;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .stat-item {
+            padding: 20px;
+            background: var(--bg-primary);
+            border-radius: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.85em;
+            color: var(--text-secondary);
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        .restart-btn {
+            padding: 18px 50px;
+            background: var(--accent-gradient);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(79, 172, 254, 0.4);
+        }
+
+        /* ============================================
+           КОНФЕТТИ
+           ============================================ */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+            overflow: hidden;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            top: -20px;
+            animation: confetti-fall linear forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* ============================================
+           АДАПТИВНОСТЬ
+           ============================================ */
+        @media (max-width: 600px) {
+            .header h1 { font-size: 2em; }
+            .quiz-card { padding: 25px 20px; }
+            .features { grid-template-columns: 1fr; }
+            .stats { grid-template-columns: 1fr; }
+            .meme-image-container { max-width: 100%; }
+        }
+
+        .hidden { display: none !important; }
+        .visible { display: block !important; }
+    </style>
+</head>
+<body>
+
+    <!-- Фоновые анимированные фигуры -->
+    <div class="bg-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <!-- SVG градиент для кругового индикатора -->
+    <svg width="0" height="0" style="position:absolute">
+        <defs>
+            <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#667eea" />
+                <stop offset="100%" style="stop-color:#764ba2" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <div class="container">
+        <!-- Заголовок -->
+        <div class="header">
+            <h1>Meme Test 2026</h1>
+            <p>Проверь, насколько ты в теме современных мемов!</p>
+        </div>
+
+        <!-- Стартовый экран -->
+        <div class="quiz-card start-screen" id="startScreen">
+            <h2>Готов к испытанию?</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;">
+                8 вопросов о самых вирусных мемах 2026 года
+            </p>
+
+            <div class="features">
+                <div class="feature-item">
+                    <div class="feature-icon">📸</div>
+                    <div class="feature-label">Реальные мемы</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎯</div>
+                    <div class="feature-label">8 вопросов</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"></div>
+                    <div class="feature-label">Быстрый тест</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🏆</div>
+                    <div class="feature-label">Рейтинг</div>
+                </div>
+            </div>
+
+            <button class="start-btn" onclick="startQuiz()">
+                Начать тест
+            </button>
+        </div>
+
+        <!-- Экран с вопросами -->
+        <div class="quiz-card hidden" id="quizScreen">
+            <!-- Прогресс -->
+            <div class="progress-container">
+                <div class="progress-info">
+                    <span class="progress-text" id="progressText">Вопрос 1 из 8</span>
+                    <span class="progress-text" id="scoreDisplay">⭐ 0 баллов</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Изображение мема -->
+            <div class="meme-image-container">
+                <img src="" alt="Meme" class="meme-image" id="memeImage">
+                <div class="meme-label" id="memeLabel">Мем дня</div>
+            </div>
+
+            <!-- Текст вопроса -->
+            <div class="question-text" id="questionText"></div>
+
+            <!-- Варианты ответов -->
+            <div class="options" id="optionsContainer"></div>
+
+            <!-- Объяснение -->
+            <div class="explanation" id="explanation"></div>
+
+            <!-- Кнопка далее -->
+            <button class="next-btn" id="nextBtn" onclick="nextQuestion()">
+                Далее →
+            </button>
+        </div>
+
+        <!-- Экран результатов -->
+        <div class="quiz-card result-screen" id="resultScreen">
+            <div class="result-icon" id="resultIcon">🏆</div>
+            <div class="result-title" id="resultTitle">Отлично!</div>
+            <div class="result-subtitle" id="resultSubtitle"></div>
+
+            <!-- Круговой индикатор -->
+            <div class="score-circle">
+                <svg viewBox="0 0 200 200">
+                    <circle class="score-circle-bg" cx="100" cy="100" r="90" />
+                    <circle class="score-circle-fill" id="scoreCircle" cx="100" cy="100" r="90" />
+                </svg>
+                <div class="score-text" id="scorePercent">0%</div>
+                <div class="score-label">результат</div>
+            </div>
+
+            <!-- Статистика -->
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="correctCount">0</div>
+                    <div class="stat-label">Правильных</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="wrongCount">0</div>
+                    <div class="stat-label">Ошибок</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="totalScore">0</div>
+                    <div class="stat-label">Баллов</div>
+                </div>
+            </div>
+
+            <button class="restart-btn" onclick="restartQuiz()">
+                Пройти заново
+            </button>
+        </div>
+    </div>
+
+    <!-- Контейнер для конфетти -->
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <script>
+        // ============================================
+        // ДАННЫЕ ВОПРОСОВ
+        // Каждый вопрос содержит:
+        // - imageUrl: ссылка на изображение мема
+        // - text: текст вопроса
+        // - options: варианты ответов
+        // - correct: индекс правильного ответа
+        // - explanation: объяснение правильного ответа
+        // ============================================
+        const questions = [
+            {
+                // Мем с котом в очках VR
+                imageUrl: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600&h=400&fit=crop",
+                label: "Кот в VR",
+                text: "Как называется этот вирусный мем 2026 года с котом в VR-очках?",
+                options: [
+                    "Meta Cat",
+                    "VR Kitty",
+                    "Matrix Cat",
+                    "Cyber Cat"
+                ],
+                correct: 2,
+                explanation: "Matrix Cat стал символом погружения в виртуальную реальность в 2026 году"
+            },
+            {
+                // Мем с роботом
+                imageUrl: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&h=400&fit=crop",
+                label: "AI Robot",
+                text: "Что означает этот мем с роботом, который стал популярным в начале 2026?",
+                options: [
+                    "AI захватывает мир",
+                    "Когда нейросеть рисует лучше тебя",
+                    "Я тоже так могу",
+                    "Будущее уже здесь"
+                ],
+                correct: 1,
+                explanation: "Мем используется, когда ИИ создаёт что-то впечатляющее"
+            },
+            {
+                // Мем с космосом
+                imageUrl: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&h=400&fit=crop",
+                label: "Space",
+                text: "Какой мем связан с этим изображением космоса в 2026 году?",
+                options: [
+                    "SpaceX launch",
+                    "Mars colonization",
+                    "When you realize it's Monday",
+                    "My brain at 3 AM"
+                ],
+                correct: 3,
+                explanation: "Изображение космоса используется для мема о ночных размышлениях"
+            },
+            {
+                // Мем с кофе
+                imageUrl: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&h=400&fit=crop",
+                label: "Coffee",
+                text: "Как называется мем с кофе, ставший вирусным в 2026?",
+                options: [
+                    "But first, coffee",
+                    "Coffee is life",
+                    "404: Sleep not found",
+                    "Liquid motivation"
+                ],
+                correct: 2,
+                explanation: "Мем '404: Sleep not found' стал символом жизни удалённых работников"
+            },
+            {
+                // Мем с городом
+                imageUrl: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=600&h=400&fit=crop",
+                label: "City",
+                text: "Что означает этот городской пейзаж в мемах 2026?",
+                options: [
+                    "Когда вышел из дома после карантина",
+                    "Cyberpunk 2077 наконец-то работает",
+                    "Город, который никогда не спит",
+                    "Моя социальная батарея"
+                ],
+                correct: 0,
+                explanation: "Мем описывает чувство выхода в реальный мир после долгой изоляции"
+            },
+            {
+                // Мем с едой
+                imageUrl: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&h=400&fit=crop",
+                label: "Pizza",
+                text: "Какой мем связан с пиццей в 2026 году?",
+                options: [
+                    "Pizza time",
+                    "When the delivery arrives",
+                    "Cheat day",
+                    "My love language"
+                ],
+                correct: 1,
+                explanation: "Мем описывает радость от доставки еды"
+            },
+            {
+                // Мем с природой
+                imageUrl: "https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&h=400&fit=crop",
+                label: "Nature",
+                text: "Как используется этот пейзаж в мемах 2026?",
+                options: [
+                    "When you finally go outside",
+                    "Nature is healing",
+                    "My weekend plans",
+                    "Peace and tranquility"
+                ],
+                correct: 0,
+                explanation: "Мем о редких выходах на природу в цифровую эпоху"
+            },
+            {
+                // Мем с технологиями
+                imageUrl: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&h=400&fit=crop",
+                label: "Tech",
+                text: "Что символизирует этот чип в мемах 2026?",
+                options: [
+                    "When your code finally works",
+                    "New GPU release",
+                    "My brain after coffee",
+                    "Upgrade complete"
+                ],
+                correct: 0,
+                explanation: "Мем о моменте, когда код начинает работать после долгих мучений"
+            }
+        ];
+
+        // ============================================
+        // ПЕРЕМЕННЫЕ СОСТОЯНИЯ
+        // ============================================
+        let currentQuestion = 0;
+        let score = 0;
+        let correctAnswers = 0;
+        let wrongAnswers = 0;
+        let answered = false;
+
+        // ============================================
+        // ФУНКЦИЯ: НАЧАТЬ ТЕСТ
+        // Скрывает стартовый экран, показывает первый вопрос
+        // ============================================
+        function startQuiz() {
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        // ============================================
+        // ФУНКЦИЯ: ЗАГРУЗИТЬ ВОПРОС
+        // Отображает текущий вопрос с изображением
+        // ============================================
+        function loadQuestion() {
+            answered = false;
+            const q = questions[currentQuestion];
+
+            // Устанавливаем изображение мема
+            document.getElementById('memeImage').src = q.imageUrl;
+            document.getElementById('memeLabel').textContent = q.label;
+            
+            // Устанавливаем текст вопроса
+            document.getElementById('questionText').textContent = q.text;
+
+            // Обновляем прогресс
+            const progress = (currentQuestion / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = 
+                `Вопрос ${currentQuestion + 1} из ${questions.length}`;
+
+            // Скрываем объяснение и кнопку
+            document.getElementById('explanation').style.display = 'none';
+            document.getElementById('nextBtn').style.display = 'none';
+
+            // Генерируем варианты ответов
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+
+            q.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.style.animation = `fadeInUp 0.4s ease-out ${index * 0.1}s both`;
+                
+                btn.innerHTML = `
+                    <span class="option-number">${index + 1}</span>
+                    <span>${option}</span>
+                `;
+                
+                btn.onclick = () => selectAnswer(index, btn);
+                container.appendChild(btn);
+            });
+        }
+
+        // ============================================
+        // ФУНКЦИЯ: ВЫБРАТЬ ОТВЕТ
+        // Проверяет правильность и показывает результат
+        // ============================================
+        function selectAnswer(selectedIndex, selectedBtn) {
+            if (answered) return;
+            answered = true;
+
+            const q = questions[currentQuestion];
+            const isCorrect = selectedIndex === q.correct;
+            const allBtns = document.querySelectorAll('.option-btn');
+
+            // Подсвечиваем правильный и неправильный ответы
+            allBtns.forEach((btn, index) => {
+                if (index === q.correct) {
+                    btn.classList.add('correct');
+                } else if (index === selectedIndex && !isCorrect) {
+                    btn.classList.add('wrong');
+                }
+                btn.classList.add('disabled');
+            });
+
+            // Обновляем счёт
+            if (isCorrect) {
+                score += 10;
+                correctAnswers++;
+            } else {
+                wrongAnswers++;
+            }
+
+            document.getElementById('scoreDisplay').textContent = `⭐ ${score} баллов`;
+
+            // Показываем объяснение
+            const explanation = document.getElementById('explanation');
+            explanation.innerHTML = `<strong>Правильный ответ:</strong> ${q.explanation}`;
+            explanation.style.display = 'block';
+
+            // Показываем кнопку далее
+            const nextBtn = document.getElementById('nextBtn');
+            nextBtn.style.display = 'block';
+            
+            if (currentQuestion === questions.length - 1) {
+                nextBtn.textContent = 'Показать результат';
+            } else {
+                nextBtn.textContent = 'Далее →';
+            }
+        }
+
+        // ============================================
+        // ФУНКЦИЯ: СЛЕДУЮЩИЙ ВОПРОС
+        // ============================================
+        function nextQuestion() {
+            currentQuestion++;
+            
+            if (currentQuestion >= questions.length) {
+                showResults();
+                return;
+            }
+
+            // Перезапускаем анимацию карточки
+            const card = document.getElementById('quizScreen');
+            card.style.animation = 'none';
+            card.offsetHeight; // Принудительный reflow
+            card.style.animation = 'fadeInScale 0.5s ease-out';
+
+            loadQuestion();
+        }
+
+        // ============================================
+        // ФУНКЦИЯ: ПОКАЗАТЬ РЕЗУЛЬТАТЫ
+        // ============================================
+        function showResults() {
+            document.getElementById('quizScreen').classList.add('hidden');
+            const resultScreen = document.getElementById('resultScreen');
+            resultScreen.classList.remove('hidden');
+            resultScreen.style.display = 'block';
+
+            const percent = Math.round((correctAnswers / questions.length) * 100);
+            
+            // Определяем результат
+            let icon, title, subtitle;
+            if (percent === 100) {
+                icon = '👑';
+                title = 'Идеально!';
+                subtitle = 'Ты настоящий эксперт мемов 2026!';
+                launchConfetti();
+            } else if (percent >= 75) {
+                icon = '🏆';
+                title = 'Отлично!';
+                subtitle = 'Ты очень хорошо разбираешься в мемах!';
+                launchConfetti();
+            } else if (percent >= 50) {
+                icon = '👍';
+                title = 'Хорошо!';
+                subtitle = 'Неплохой результат, но есть куда расти!';
+            } else {
+                icon = '📚';
+                title = 'Нужно подучить';
+                subtitle = 'Пора больше времени проводить в интернете!';
+            }
+
+            document.getElementById('resultIcon').textContent = icon;
+            document.getElementById('resultTitle').textContent = title;
+            document.getElementById('resultSubtitle').textContent = subtitle;
+            document.getElementById('correctCount').textContent = correctAnswers;
+            document.getElementById('wrongCount').textContent = wrongAnswers;
+            document.getElementById('totalScore').textContent = score;
+
+            // Анимация круга
+            const circle = document.getElementById('scoreCircle');
+            const circumference = 565;
+            const offset = circumference - (percent / 100) * circumference;
+            
+            setTimeout(() => {
+                circle.style.strokeDashoffset = offset;
+            }, 300);
+
+            // Анимация счёта
+            animateCounter('scorePercent', 0, percent, 1500, '%');
+        }
+
+        // ============================================
+        // ФУНКЦИЯ: АНИМАЦИЯ СЧЁТЧИКА
+        // ============================================
+        function animateCounter(elementId, start, end, duration, suffix = '') {
+            const element = document.getElementById(elementId);
+            const startTime = performance.now();
+
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const current = Math.round(start + (end - start) * eased);
+
+                element.textContent = current + suffix;
+
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                }
+            }
+
+            requestAnimationFrame(update);
+        }
+
+        // ============================================
+        // ФУНКЦИЯ: ЗАПУСК КОНФЕТТИ
+        // ============================================
+        function launchConfetti() {
+            const container = document.getElementById('confettiContainer');
+            const colors = ['#667eea', '#764ba2', '#f093fb', '#f5576c', '#4facfe', '#43e97b'];
+
+            for (let i = 0; i < 50; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = Math.random() * 100 + '%';
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.animationDelay = Math.random() * 3 + 's';
+                piece.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                
+                container.appendChild(piece);
+            }
+
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 5500);
+        }
+
+        // ============================================
+        // ФУНКЦИЯ: ПЕРЕЗАПУСК
+        // ============================================
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            correctAnswers = 0;
+            wrongAnswers = 0;
+            answered = false;
+
+            document.getElementById('resultScreen').style.display = 'none';
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('scoreCircle').style.strokeDashoffset = 565;
+            document.getElementById('progressFill').style.width = '0%';
+            document.getElementById('scoreDisplay').textContent = '⭐ 0 баллов';
+            
+            document.getElementById('startScreen').classList.remove('hidden');
+            document.getElementById('confettiContainer').innerHTML = '';
+        }
+    </script>
+</body>
+</html>
